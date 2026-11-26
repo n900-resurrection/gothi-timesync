@@ -1,0 +1,9 @@
+{
+  "title": "Sync time",
+  "type": "action",
+  "run": "echo ntp-sync | sudo gainroot > /tmp/gothi-timesync.$$ 2>&1; rc=$?; grep -v '^Root shell' /tmp/gothi-timesync.$$; rm -f /tmp/gothi-timesync.$$; exit $rc",
+  "info": "date '+%Y-%m-%d %H:%M:%S'",
+  "timeout": 90,
+  "deed": "time_sync",
+  "deeds": {"time_sync": {"group": "modules", "xp": 3}}
+}
